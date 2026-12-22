@@ -602,7 +602,8 @@ Be grateful for your abilities and your incredible success and your considerable
 
   if (
     text.toLowerCase().includes("kowalski") &&
-    data.message.chat.id === MAIN_CHAT_ID
+    data.message.chat.id === MAIN_CHAT_ID &&
+    Math.random() === 0
   ) {
     yield* handleAnalysis(data, text, 30);
   }
