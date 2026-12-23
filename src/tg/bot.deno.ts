@@ -602,10 +602,17 @@ Be grateful for your abilities and your incredible success and your considerable
 
   if (
     text.toLowerCase().includes("kowalski") &&
-    data.message.chat.id === MAIN_CHAT_ID &&
-    Math.random() === 0
+    data.message.chat.id === MAIN_CHAT_ID
   ) {
-    yield* handleAnalysis(data, text, 30);
+    if (Math.random() === 0) {
+      yield* handleAnalysis(data, text, 30);
+    } else {
+      yield await tgCall({
+        chat_id: data.message.chat.id,
+        reply_to_message_id: data.message.message_id,
+        text: `**hmm — hmm — OK`.repeat(Math.floor(Math.random() * 40)),
+      });
+    }
   }
 
   if (text === "/kdo") {
